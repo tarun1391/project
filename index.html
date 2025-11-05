@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Landing Page — Grid-only Replica</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">LY</div>
+        <div class="brand-text">
+          <h1 class="brand-name">Landing Y</h1>
+          <div class="muted small">Replica • Grid-only</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">
+          <span class="visually-hidden">Toggle theme</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero" aria-label="Main introduction">
+        <div class="hero-content">
+          <div class="eyebrow small muted">New • Template</div>
+          <h2 class="hero-title">Beautifully crafted landing page with CSS Grid only</h2>
+          <p class="hero-lead">This layout replicates the attached design in structure, spacing and interactions using only CSS Grid for layout and media queries. Uses <code>clamp()</code> and relative units for a fluid, modern feel.</p>
+
+          <div class="cta-row" role="group" aria-label="Call to action">
+            <button class="btn primary">Get started</button>
+            <button class="btn ghost">Learn more</button>
+          </div>
+
+          <div class="muted small">Includes hover interactions on buttons and cards. Dark/Light toggle with keyboard support.</div>
+        </div>
+
+        <aside class="visual" aria-hidden="true">
+          <div class="card-stack">
+            <div class="mini-card">
+              <div class="mini-grid">
+                <div>
+                  <strong>Analytics</strong>
+                  <div class="small muted">Real-time dashboard</div>
+                </div>
+                <div class="small muted">+45%</div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-grid">
+                <div>
+                  <strong>Integrations</strong>
+                  <div class="small muted">Plug &amp; play</div>
+                </div>
+                <div class="small muted">20+</div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-grid">
+                <div>
+                  <strong>Security</strong>
+                  <div class="small muted">Enterprise grade</div>
+                </div>
+                <div class="small muted">SOC2</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="features" aria-label="Features">
+        <article class="feature-card" tabindex="0">
+          <h3>Responsive by design</h3>
+          <p>All breakpoints handled with CSS Grid and media queries, using clamp() for fluid sizes.</p>
+        </article>
+        <article class="feature-card" tabindex="0">
+          <h3>Accessible toggle</h3>
+          <p>Dark/Light mode toggle is keyboard accessible and uses prefers-reduced-motion friendly transitions.</p>
+        </article>
+        <article class="feature-card" tabindex="0">
+          <h3>Hover interactions</h3>
+          <p>Buttons and cards respond to hover with gentle scale and elevation changes.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="small muted">&copy; 2025 Landing Y — Grid-only replica</div>
+      <div class="small muted">Made with CSS Grid</div>
+    </div>
+  </footer>
+
+  <script>
+  // Keyboard-accessible theme toggle
+  (function(){
+    const btn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    // Restore from localStorage
+    const saved = localStorage.getItem('site-theme');
+    if(saved === 'dark') document.body.classList.add('dark');
+    btn.addEventListener('click', toggle);
+    btn.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+    function toggle(){
+      const isDark = document.body.classList.toggle('dark');
+      btn.setAttribute('aria-pressed', String(isDark));
+      localStorage.setItem('site-theme', isDark ? 'dark' : 'light');
+    }
+  })();
+  </script>
+</body>
+</html>
